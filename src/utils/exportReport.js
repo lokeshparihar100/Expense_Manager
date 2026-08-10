@@ -1,5 +1,6 @@
 // Export utilities for reports
 import { CURRENCIES } from './currency';
+import { sortTransactionsByDateTime } from './storage';
 
 // Format currency for export
 const formatCurrency = (amount, currencyCode = 'USD') => {
@@ -155,7 +156,9 @@ export const generatePDFReport = (stats, dateRange, transactions, includeInvoice
   const transactionsWithInvoices = transactions.filter(t => t.invoiceImages && t.invoiceImages.length > 0);
   const hasInvoices = transactionsWithInvoices.length > 0;
 
-  const transactionRows = transactions.slice(0, 50).map(t => {
+  const sortedTransactions = sortTransactionsByDateTime(transactions);
+
+  const transactionRows = sortedTransactions.map(t => {
     const hasImages = t.invoiceImages && t.invoiceImages.length > 0;
     const txCurrency = t.currency || 'USD';
     return `
@@ -331,7 +334,7 @@ export const generatePDFReport = (stats, dateRange, transactions, includeInvoice
         </tbody>
       </table>
 
-      <h2>📝 Recent Transactions (Last 50)</h2>
+      <h2>📝 Transactions</h2>
       <p style="color:#6B7280;margin-bottom:15px;font-size:14px;">📎 indicates transactions with attached invoices</p>
       <table>
         <thead>

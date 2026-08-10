@@ -204,9 +204,9 @@ const Reports = () => {
       transactionCount: filteredTransactions.length,
       expenseCount: expenses.length,
       incomeCount: income.length,
-      currency: null // No specific currency
+      currency: usedCurrencies.length === 1 ? usedCurrencies[0] : selectedReportCurrency
     };
-  }, [filteredTransactions, convertToNative, needsConversion, selectedReportCurrency, exchangeRates]);
+  }, [filteredTransactions, convertToNative, needsConversion, selectedReportCurrency, exchangeRates, usedCurrencies]);
 
   // Format currency for display
   // When conversion is enabled, always use selected report currency
